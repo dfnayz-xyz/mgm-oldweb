@@ -16,7 +16,9 @@ def media(src, kind, w=None, cls='', alt=''):
     wa = f' width="{w}"' if w else ''
     c = f' class="{cls}"' if cls else ''
     if kind == 'video':
-        return f'<video{c} src="{src}"{wa} autoplay muted loop playsinline preload="metadata"></video>'
+        # a still of the first frame shows right away on phones, before the video has loaded
+        poster = 'media/posters/' + os.path.basename(src.split('?')[0]).rsplit('.', 1)[0] + '.jpg'
+        return f'<video{c} src="{src}"{wa} poster="{poster}" autoplay muted loop playsinline preload="metadata"></video>'
     return f'<img{c} src="{src}"{wa} alt="{E(alt)}" loading="lazy">'
 
 def tags(t):
