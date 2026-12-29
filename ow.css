@@ -181,3 +181,15 @@ ul{margin:0;padding:0;list-style:none}
 .ft-r select{font:13px Times,serif;margin-left:6px}
 .fine{font-size:12px;color:#4a4a4a;text-align:center;padding:10px 12px 18px;background:#9b9b9b;line-height:1.45}
 .fine a{color:#fff}
+
+/* live cams */
+.rb-b h3{background:#3300ff;color:#ffff00}
+.cam{margin:6px 6px 8px}
+.cam-f{position:relative;background:#000;line-height:0}
+.cam img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#4a4a4a}
+.cam-live{position:absolute;left:4px;top:4px;line-height:1;font-size:11px;background:#ff6600;color:#fff;padding:2px 4px}
+.cam-live::before{content:"● ";color:#ffff00}
+.cam figcaption{font-size:13px;line-height:1.2;margin-top:4px}
+.camt{width:100%;border-collapse:separate;border-spacing:4px}
+.camt td{width:50%;vertical-align:top;background:#eee;padding:0}
+.camt .cam{margin:5px}

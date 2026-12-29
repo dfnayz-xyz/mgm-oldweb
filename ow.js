@@ -22,3 +22,10 @@ document.querySelectorAll("form.nl").forEach(function(n){n.onsubmit=function(e){
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="That email doesn\u2019t look right.";n.email.focus();return}
 mc(v,n.dataset.tag||"",m,n.querySelector("button"))}});
 })();
+// live cams: reload each still on its own clock, only while the page is in view
+(function(){var cams=[].slice.call(document.querySelectorAll("img.live"));if(!cams.length)return;
+function stamp(img){var t=img.closest(".cam").querySelector(".cam-t");if(t)t.textContent="updated "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit"})}
+cams.forEach(function(img){var every=(+img.dataset.every||5)*1000;img.onload=function(){stamp(img)};
+img.onerror=function(){var t=img.closest(".cam").querySelector(".cam-t");if(t)t.textContent="camera offline"};
+setInterval(function(){if(document.hidden)return;var r=img.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+img.src=img.dataset.src+(img.dataset.src.indexOf("?")<0?"?":"&")+"t="+Date.now()},every)})})();

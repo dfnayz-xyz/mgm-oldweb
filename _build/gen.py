@@ -27,12 +27,35 @@ def tags(t):
 NAV = [  # label, href, style (the live site's own nav colours)
     ('Live', 'index.html', 'n-a'), ('Film', 'film.html', 'n-a'), ('Music', 'music.html', 'n-a'), ('Maggie', 'maggie.html', 'n-a'),
     ('Info', 'info.html', 'n-b'), ('Contact', 'contact.html', 'n-b'), ('Blog', 'blog.html', 'n-b'),
-    ('Archive', 'archive.html', 'n-c'), ('Press', 'press.html', 'n-c'), ('Events', 'events.html', 'n-c'),
+    ('Archive', 'archive.html', 'n-c'), ('Cams', 'cams.html', 'n-c'), ('Press', 'press.html', 'n-c'), ('Events', 'events.html', 'n-c'),
 ]
 SOCIAL = [('Instagram', 'https://www.instagram.com/meanwhilegettingmeaner/'), ('X', 'https://x.com/gettingmeaner'),
           ('Facebook', 'https://www.facebook.com/profile.php?id=61596274481264'), ('Tumblr', 'https://www.tumblr.com/meanwhilegettingmeaner'),
           ('Substack', 'https://substack.com/@meanwhilegettingmeaner')]
 EXT = ' target="_blank" rel="noopener"'
+
+# public traffic cameras: NYC DOT (still every ~2s) and Caltrans District 7 (still every ~2 min)
+NYC = 'https://webcams.nyctmc.org/api/cameras/{}/image'
+CT = 'https://cwwp2.dot.ca.gov/data/d7/cctv/image/{0}/{0}.jpg'
+CAMS = [
+    ('nyc', 'Bushwick', 'Bushwick Ave @ De Kalb Ave', NYC.format('068461e2-c62f-4ce4-adac-5f9efe92af1d'), 'NYC DOT'),
+    ('nyc', 'Lower East Side', 'Grand St @ Bowery', NYC.format('c733e881-862d-4874-9d00-9bfdc3b27cbc'), 'NYC DOT'),
+    ('nyc', 'East Village', '1 Ave @ E. Houston St', NYC.format('b5cf34ce-697e-42a1-b22f-8eb2c1f3e79e'), 'NYC DOT'),
+    ('nyc', 'Union Square', 'Union Sq @ 14 St', NYC.format('d47d2f63-cdc1-4f28-bc4c-e64ac07e4f1d'), 'NYC DOT'),
+    ('nyc', 'Times Square', 'Broadway @ 42 St', NYC.format('9565e94d-66f2-4965-9c13-82d5500d6cfd'), 'NYC DOT'),
+    ('nyc', 'Chinatown', 'Canal St @ Broadway', NYC.format('b6369867-aa5f-4df3-8af3-dcac2eb0dfc8'), 'NYC DOT'),
+    ('la', 'Cypress Park', 'I-110 @ Avenue 26', CT.format('i110196avenue26offramp'), 'Caltrans'),
+    ('la', 'Chinatown', 'I-110 @ Hill St', CT.format('i110191hillstreetexit'), 'Caltrans'),
+    ('la', 'Hollywood', 'US-101 @ Hollywood Blvd', CT.format('us101607hollywoodblvd'), 'Caltrans'),
+    ('la', 'East Hollywood', 'US-101 @ Western Ave', CT.format('us101606westernave'), 'Caltrans'),
+    ('la', 'Downtown LA', 'I-110 @ 1st St', CT.format('i1101881stst'), 'Caltrans'),
+    ('la', 'Alhambra', 'I-10 @ Fremont Ave', CT.format('i10136fremontave'), 'Caltrans'),
+]
+
+def cam(c, w):
+    city, hood, spot, url, src = c
+    return (f'<figure class="cam"><div class="cam-f"><img class="live" data-src="{url}" data-every="{3 if src == "NYC DOT" else 60}" src="{url}" width="{w}" alt="Live traffic camera, {E(spot)}" loading="lazy">'
+            f'<span class="cam-live">live</span></div><figcaption><b>{hood}</b><br>{E(spot)}<br><small>{src} · <span class="cam-t">updating</span></small></figcaption></figure>')
 
 def signup(cls, label, button='GO!', tag=''):
     lab = f'{label}<br>' if label else ''
@@ -62,6 +85,7 @@ def right():
 <a href="events.html#{s['k']}">{media(s['big'], s['bigkind'], 170, 'rb-img', s['title'])}</a>
 <p><b><a href="events.html#{s['k']}">{s['title']}</a></b><br>{s['date']}<br>{s['lines'][2]}, {s['place']}</p>
 <p class="go"><a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a></p></div>
+<div class="rb rb-b"><h3><a href="cams.html">Live Cams</a></h3>{cam(CAMS[0], 170)}{cam(CAMS[6], 170)}<p class="go"><a href="cams.html">All cameras</a></p></div>
 <div class="rb rb-p"><h3><a href="press.html">Press</a></h3><ul>{pr}</ul></div>
 <div class="rb rb-y"><h3><a href="music.html">New Release</a></h3>
 <a href="{rel['href']}"{EXT}><img src="{rel['img']}" width="60" height="60" alt="{E(rel['title'])}" class="fl"></a>
@@ -287,6 +311,17 @@ P['contact.html'] = page('contact.html', 'Contact', f'''
 <tr><td>noah grossman</td><td><a href="https://www.instagram.com/noahgrossmantrial/"{EXT}>@noahgrossmantrial</a></td><td>N/A</td></tr></table>
 <div class="magbox">{signup('nl-c', 'Join the list', 'Sign up')}</div>
 <p class="socials">{so}</p>
+''')
+
+# ---------- Cams ----------
+def camgrid(city):
+    return '<table class="camt" cellspacing="0">' + grid([f'<td>{cam(c, 196)}</td>' for c in CAMS if c[0] == city], 2) + '</table>'
+P['cams.html'] = page('cams.html', 'Cams', f'''
+<h1 class="ph">Live Cams</h1>
+<p class="note">Public traffic cameras in the neighborhoods we throw shows in. New York pictures refresh every few seconds, Los Angeles about every minute.</p>
+{sec('New York')}{camgrid('nyc')}
+{sec('Los Angeles')}{camgrid('la')}
+<p class="note">Cameras: <a href="https://webcams.nyctmc.org"{EXT}>NYC DOT</a> and <a href="https://cwwp2.dot.ca.gov"{EXT}>Caltrans</a>. Pictures come straight from their public feeds; nothing is recorded here.</p>
 ''')
 
 # ---------- write ----------
