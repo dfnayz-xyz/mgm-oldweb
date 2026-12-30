@@ -358,3 +358,8 @@ ul{margin:0;padding:0;list-style:none}
 /* photos get a thin gray stroke */
 .lead-m,.cc img.tn,.cc video.tn,.cc .box-m,.cc .sp-m,.rb .cam img,.rb .up-m,.rb img.rl{border:1px solid #9b9b9b;box-sizing:border-box}
 .pst img,.pst video,.ev-m,.rb .tn{border:1px solid #9b9b9b;box-sizing:border-box}
+/* extra show assets */
+.xg{width:100%;border-collapse:separate;border-spacing:4px;margin:0 0 10px}
+.xg td{width:50%;background:#eee;padding:3px;vertical-align:top;text-align:center}
+.xm{width:100%;height:auto;border:1px solid #9b9b9b;box-sizing:border-box}
+.arc video.xm{width:92px;height:92px;object-fit:cover}
