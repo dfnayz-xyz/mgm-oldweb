@@ -316,3 +316,23 @@ ul{margin:0;padding:0;list-style:none}
 /* "powerful ideas" as in index.ai: thin yellow italic, a soft light glow around it, a narrow dark edge low-right */
 .hd-big{font-weight:normal;color:#ffff1a;text-shadow:1px 1px 0 #6e6200,1.6px 1.6px 1.2px rgba(30,15,0,.55),0 0 5px rgba(255,255,255,.6),0 0 11px rgba(255,255,255,.28)}
 .rb-ad .ad-sky{display:block;width:120px;margin:0 auto}.rb-ad .ad-sky img{width:120px}
+
+/* ---- paced pages (Biuro pacing): narrow measure, air between blocks ---- */
+.pace{padding:6px 14px 4px}
+.pace .crumb{margin:6px 0 14px}
+.pace .ph{margin:14px 0 30px}
+.pace .ph2,.pace .post h2{font-size:19px;color:#000;font-weight:bold;margin:40px 0 14px}
+.pace .ph+.ph2,.pace .ph+.post h2{margin-top:0}
+.pace p,.pace .post p{font-size:15px;line-height:1.5;margin:0 0 16px}
+.pace .post{margin:0 0 40px}
+.pace .sh{margin:42px 0 14px}
+.pace .tb,.pace .magbox,.pace .sp{margin-bottom:24px}
+.pace .det{line-height:1.5}
+.pace .big-mail{font-size:19px;margin:0 0 18px}
+.pace a.bl{color:#3300ff;font-weight:bold;text-decoration:none}
+.pace .socials{margin:0 0 30px}
+.pace .note{margin-top:30px}
+@media (max-width:760px){.pace{padding:4px 4px 2px}.pace p,.pace .post p{font-size:17px}}
+.pace .sp img,.pace .sp video,.pace img.sp-m,.pace video.sp-m{max-width:100%;height:auto}
+.pace .det p{margin:0 0 9px}
+.det,.det *{font-family:Times,"Times New Roman",serif !important}

@@ -178,8 +178,10 @@ _COMBOS = [c for c in itertools.product(SIDE, SIDE, WIDE) if c[0] != c[1]]
 random.Random(7).shuffle(_COMBOS)
 _PAGE_N = itertools.count()
 
-def page(slug, title, center, cur=None, ad=True):
+def page(slug, title, center, cur=None, ad=True, paced=False):
     cur = cur or slug
+    if paced:
+        center = f'<div class="pace">{center}</div>'
     global LEFT_GIF, RIGHT_GIF
     LEFT_GIF, RIGHT_GIF, k = _COMBOS[next(_PAGE_N) % len(_COMBOS)]
     if ad:
@@ -337,7 +339,7 @@ P['archive.html'] = page('archive.html', 'Archive', f'''
 pr = ''.join(f'''<div class="ev"><a href="{p['href']}"{EXT}><img class="ev-m" src="{p['img']}" width="150" alt=""></a>
 <div class="ev-t"><p>{tags(p['pills'])}</p><h3><a href="{p['href']}"{EXT}>{E(p['title'])}</a></h3><p><b>{p['date']}</b><br>{E(p['by'])}</p>
 <p>• <a href="{p['href']}"{EXT}>Click here to read it!</a></p></div><br class="cl"></div>''' for p in D['press'])
-P['press.html'] = page('press.html', 'Press', f'<h1 class="ph">Press</h1>{sec("MGM in the News")}{pr}')
+P['press.html'] = page('press.html', 'Press', f'<h1 class="ph">Press</h1>{sec("MGM in the News")}{pr}', paced=True)
 
 # ---------- Blog ----------
 bt = D['blog_text']
@@ -346,23 +348,26 @@ P['blog.html'] = page('blog.html', 'Blog', f'''
 <h1 class="ph">Blog</h1>
 <div class="post"><h2>{E(bt[0])}</h2><p class="by"><b>{E(bt[1])}</b> · {E(bt[2])}</p>
 {''.join(f'<p>{E(t)}</p>' for t in bt[3:])}<p class="pics">{bi}</p></div>
-''')
+''', paced=True)
 
 # ---------- Info (info and contact in one page) ----------
 so = ''.join(f'<a class="sc" href="{h}"{EXT}>{l}</a> ' for l, h in SOCIAL)
 P['info.html'] = page('info.html', 'Info', f'''
 <h1 class="ph">Info</h1>
-<div class="post"><h2>Meanwhile Getting Meaner</h2>
+<h2 class="ph2">Meanwhile Getting Meaner</h2>
 <p><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas.</p>
-<p>Follow our arc here, or <a href="mailto:{MAIL}">email us</a> to join the story.</p></div>
+<p>Follow our arc here, or <a class="bl" href="mailto:{MAIL}">email us</a> to join the story.</p>
+<h2 class="ph2">Contact</h2>
 <p class="big-mail"><a href="mailto:{MAIL}">{MAIL}</a></p>
 <table class="tb" cellspacing="2"><tr><th>Name:</th><th>Instagram:</th><th>Website:</th></tr>
 <tr><td>defne ayaz</td><td><a href="https://www.instagram.com/professionalbellydancer/"{EXT}>@professionalbellydancer</a></td><td><a href="https://dfnayz.xyz"{EXT}>website</a></td></tr>
 <tr><td>noah grossman</td><td><a href="https://www.instagram.com/noahgrossmantrial/"{EXT}>@noahgrossmantrial</a></td><td>N/A</td></tr></table>
-<div class="magbox">{signup('nl-c', 'Join the list', 'Sign up')}</div>
+<h2 class="ph2">Join the list</h2>
+<div class="magbox">{signup('nl-c', '', 'Sign up')}</div>
+<h2 class="ph2">Elsewhere</h2>
 <p class="socials">{so}</p>
 <p class="note">Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></p>
-''')
+''', paced=True)
 
 # ---------- Cams ----------
 def camgrid(city):
@@ -395,7 +400,7 @@ for x in SHOWS:
 {sec('Lineup and Details')}<div class="det det-open">{x['det']}</div>
 {('<div class="sp">' + extra + '</div>') if extra else ''}
 {more_shows(x['k'])}
-''', cur='events.html')
+''', cur='events.html', paced=True)
 
 for i, p_ in enumerate(D['past']):
     P[phref(p_)] = page(phref(p_), html.unescape(p_['title']), f'''
@@ -406,7 +411,7 @@ for i, p_ in enumerate(D['past']):
 <table class="tb" cellspacing="2"><tr><th>Date:</th><th>Where:</th></tr><tr><td>{p_['date']}</td><td>{E(p_['place'])}</td></tr></table>
 {sec('About the Show')}<div class="det det-open">{p_['det']}</div>
 {more_shows('')}
-''', cur='events.html')
+''', cur='events.html', paced=True)
 
 # ---------- write ----------
 os.makedirs(OUT, exist_ok=True)
