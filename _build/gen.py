@@ -396,8 +396,7 @@ P['cams.html'] = page('cams.html', 'Cams', f'''
 # ---------- extra assets per show (promo clips, flyers, photos) ----------
 EXTRA = {
     'she-believed': ('Photos from Thai Angel', [('media/thai-angel-video.mp4', 'reel')] + [(f'media/thai-angel-{i:02d}.jpg', 'img') for i in range(1, 25)]),
-    'hooked': ('Promo', [('media/hooked-lineup.mp4', 'loop'), ('media/hooked-title.mp4', 'loop'),
-                         ('media/hooked-izecreamkong.mp4', 'loop')]),
+    'hooked': ('Promo', [('media/hooked-title.mp4', 'loop')]),
     'panera-bred': ('Flyer and Promo', [('media/panera-bred-flyer.jpg', 'img'), ('media/panera-bred-spiral.jpg', 'img')]),
     'bong-rip': ('Photos', [(a['src'], 'img') for a in D['archive'][22:25]]),
     'panera-photos': ('Photos from Stories', [(a['src'], 'img') for a in D['archive'][0:6]]),
@@ -424,7 +423,7 @@ def extras(k):
     big = f'{sec("Flyer")}<p class="xbig"><a href="{FLYER[k]}" target="_blank"><img class="xm" src="{FLYER[k]}" width="418" alt="" loading="lazy"></a></p>' if k in FLYER else ''
     return big + f'{sec(title)}<table class="xg xg{n}" cellspacing="0">' + grid(cells, n) + '</table>'
 
-XCOLS = {'so-short': 1}
+XCOLS = {'so-short': 1, 'hooked': 1}
 FLYER = {'so-short': 'media/so-short-flyer.jpg'}
 
 def postlink(k):
