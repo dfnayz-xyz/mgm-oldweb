@@ -257,8 +257,7 @@ P['index.html'] = page('index.html', 'Live', f'''
 {sec('Past Events', 'events.html#past')}
 <table class="pst" cellspacing="0"><tr>{past}</tr></table>
 <p class="more"><a href="events.html#past">Click here to find out more!</a></p>
-<div class="c-ad">{gif('signup', 360)}</div>
-''', ad=False)
+''')
 
 # ---------- Events ----------
 def city(place):
