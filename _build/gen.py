@@ -248,7 +248,7 @@ P['index.html'] = page('index.html', 'Live', f'''
 <p><b>{s['date']}</b><br>{s['lines'][2]}<br>{s['place']}</p>
 <p>• <a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a><br>• <a href="{shref(s)}">Lineup and details</a></p>
 </div><br class="cl"></div>
-<p class="intro"><span><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas.</span> <span>Follow our arc here, or <a href="mailto:{MAIL}">email&nbsp;us</a> to&nbsp;join&nbsp;the&nbsp;story.</span></p>
+<p class="intro"><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Currently based between NYC and&nbsp;LA. Follow our arc here, or <a href="mailto:{MAIL}">email&nbsp;us</a> to&nbsp;join&nbsp;the&nbsp;story.</p>
 <table class="grid" cellspacing="0"><tr>
 <td class="gb gb-y">{sec('Live', 'events.html')}<ul class="tl">{nxt}</ul><p class="more"><a href="events.html">Click here for more!</a></p></td>
 <td class="gb gb-w">{sec('Film', 'film.html')}<a href="film.html">{media(f0['media'], f0['kind'], 180, 'box-m', f0['title'])}</a><p><a href="film.html"><b>{E(f0['title'])}</b></a></p><p>• <a href="film.html">{E(f1['title'])}</a><br>• <a href="film.html#lookbook">Open the lookbook</a></p></td>
@@ -355,7 +355,7 @@ so = ''.join(f'<a class="sc" href="{h}"{EXT}>{l}</a> ' for l, h in SOCIAL)
 P['info.html'] = page('info.html', 'Info', f'''
 <h1 class="ph">Info</h1>
 <h2 class="ph2">Meanwhile Getting Meaner</h2>
-<p><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas.</p>
+<p><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Currently based between NYC and&nbsp;LA.</p>
 <p>Follow our arc here, or <a class="bl" href="mailto:{MAIL}">email us</a> to join the story.</p>
 <h2 class="ph2">Contact</h2>
 <p class="big-mail"><a href="mailto:{MAIL}">{MAIL}</a></p>
