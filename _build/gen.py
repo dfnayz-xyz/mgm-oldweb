@@ -265,11 +265,11 @@ def show_row(x):
 <a href="{shref(x)}">{media(x['media'], x['kind'], 150, 'ev-m', x['title'])}</a>
 <div class="ev-t"><h3><a href="{shref(x)}">{x['title']}</a></h3><p>{tags(x['pills'])}</p>
 <p><b>{x['date']}</b> · {venue} · {x['place']}</p>{r}
-<p class="more">• <a href="{shref(x)}">Lineup, details and comments</a></p></div><br class="cl"></div>'''
+<p class="more">• <a href="{shref(x)}">Lineup and details</a></p></div><br class="cl"></div>'''
 
 pst = ''.join(f'''<div class="ev" id="past-{i}" data-city="{city(p['place'])}"><a href="{phref(p)}">{media(p['media'], p['kind'], 150, 'ev-m', p['title'])}</a>
 <div class="ev-t"><h3><a href="{phref(p)}">{E(p['title'])}</a></h3><p><b>{p['date']}</b> · {E(p['place'])}</p>
-<p class="more">• <a href="{phref(p)}">Read more and comment</a></p></div><br class="cl"></div>''' for i, p in enumerate(D['past']))
+<p class="more">• <a href="{phref(p)}">Read more</a></p></div><br class="cl"></div>''' for i, p in enumerate(D['past']))
 ig = grid([f'<td><a href="{g["href"]}"{EXT}>{media(g["media"], g["kind"], 96, "ig")}</a></td>' for g in D['ig']], 4)
 strip = ''.join(f'<td>{media(v, "video", 98)}</td>' for v in D['strip'])
 def rsvp_cell(x):
@@ -341,7 +341,6 @@ P['blog.html'] = page('blog.html', 'Blog', f'''
 <h1 class="ph">Blog</h1>
 <div class="post"><h2>{E(bt[0])}</h2><p class="by"><b>{E(bt[1])}</b> · {E(bt[2])}</p>
 {''.join(f'<p>{E(t)}</p>' for t in bt[3:])}<p class="pics">{bi}</p></div>
-{comments('blog-an-inhaler-next-to-chinese-cigarettes', bt[0])}
 ''')
 
 # ---------- Info ----------
@@ -395,7 +394,6 @@ for x in SHOWS:
 {('<p class="rs">' + r + '</p>') if r else ''}
 {sec('Lineup and Details')}<div class="det det-open">{x['det']}</div>
 {('<div class="sp">' + extra + '</div>') if extra else ''}
-{comments(x['k'], x['title'])}
 {more_shows(x['k'])}
 ''', cur='events.html')
 
@@ -407,7 +405,6 @@ for i, p_ in enumerate(D['past']):
 <div class="sp">{media(p_['media'], p_['kind'], 418, 'sp-m', p_['title'])}</div>
 <table class="tb" cellspacing="2"><tr><th>Date:</th><th>Where:</th></tr><tr><td>{p_['date']}</td><td>{E(p_['place'])}</td></tr></table>
 {sec('About the Show')}<div class="det det-open">{p_['det']}</div>
-{comments(p_['k'], html.unescape(p_['title']))}
 {more_shows('')}
 ''', cur='events.html')
 
