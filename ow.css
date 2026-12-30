@@ -338,3 +338,23 @@ ul{margin:0;padding:0;list-style:none}
 .det,.det *{font-family:Times,"Times New Roman",serif !important}
 .intro,.pace p{text-wrap:pretty}
 .intro span{display:block;text-wrap:balance}
+
+/* ---- women.com stroke + fill system: filled bars, hairline gray rules, no outlines on boxes ---- */
+/* right column: filled header bar with a rule above and below, body open on white */
+.rb{border:0;background:#fff;margin:0 0 10px}
+.rb h3{border-top:2px solid #8f8f8f;border-bottom:1px solid #8f8f8f}
+.rb ul,.rb p{padding-left:1px}
+/* left column: filled panels split by white rules, header sits on a hairline */
+.lb{margin:0;border-bottom:3px solid #fff}
+.lb h3{border-bottom:1px solid rgba(255,255,255,.65)}
+/* centre: fill blocks bounded by hairlines, never boxed */
+.intro{border-top:1px solid #9b9b9b;border-bottom:1px solid #9b9b9b}
+.magbox{border:0;border-top:1px solid #9b9b9b;border-bottom:1px solid #9b9b9b}
+.cm-box{border:0;border-top:1px solid #9b9b9b;border-bottom:1px solid #9b9b9b}
+.grid{border-bottom:1px solid #9b9b9b}
+.ev:first-of-type{border-top:1px solid #9b9b9b}
+.ev{border-top-color:#9b9b9b}
+.tb{border:1px solid #9b9b9b}
+/* photos get a thin gray stroke */
+.lead-m,.cc img.tn,.cc video.tn,.cc .box-m,.cc .sp-m,.rb .cam img,.rb .up-m,.rb img.rl{border:1px solid #9b9b9b;box-sizing:border-box}
+.pst img,.pst video,.ev-m,.rb .tn{border:1px solid #9b9b9b;box-sizing:border-box}
