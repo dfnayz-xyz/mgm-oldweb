@@ -40,12 +40,9 @@ MAILTO = 'mailto:info@meanwhilegettingmeaner.com'
 GIFS = {  # file, width, height, link, label  (kept small and off to the sides: they're not the focus)
     'list': ('img/gif/join-the-list.gif', 306, 253, '#newsletter', 'Join the list'),
     'signup': ('img/gif/sign-up-banner.gif', 468, 60, '#newsletter', 'Sign up to get news and early access'),
-    'burst': ('img/gif/work-with-us-burst.gif', 300, 225, MAILTO, 'Work with us: info@meanwhilegettingmeaner.com'),
     'phone': ('img/gif/work-with-us-payphone.gif', 320, 240, MAILTO, 'Why don\'t you work with us? info@meanwhilegettingmeaner.com'),
     'ny': ('img/gif/new-york.gif', 320, 240, IG, 'New York: Meanwhile Getting Meaner on Instagram'),
     'nyflip': ('img/gif/new-york-night.gif', 468, 150, MAILTO, 'New York at night: email Meanwhile Getting Meaner'),
-    'ocean': ('img/gif/mgm-ocean-banner.gif', 468, 120, 'index.html', 'Meanwhile Getting Meaner'),
-    'sky': ('img/gif/mgm-skyscraper.gif', 160, 600, 'index.html', 'Meanwhile Getting Meaner'),
     'crest': ('img/gif/mgm-crest.gif', 320, 240, 'index.html', 'Meanwhile Getting Meaner home'),
 }
 
@@ -175,8 +172,8 @@ New York · Los Angeles · <a href="mailto:{MAIL}">{MAIL}</a><br>
 Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></div>'''
 
 import itertools, random
-SIDE = ['sky', 'list', 'crest', 'ny', 'phone', 'burst']   # tall or boxy: the side columns
-WIDE = ['ocean', 'signup', 'nyflip']                       # banners: the end of the centre column
+SIDE = ['list', 'crest', 'ny', 'phone']   # tall or boxy: the side columns
+WIDE = ['signup', 'nyflip']                       # banners: the end of the centre column
 _COMBOS = [c for c in itertools.product(SIDE, SIDE, WIDE) if c[0] != c[1]]
 random.Random(7).shuffle(_COMBOS)
 _PAGE_N = itertools.count()
