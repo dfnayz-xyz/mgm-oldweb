@@ -127,6 +127,7 @@ def left(cur):
 <div class="lb lb-k"><h3><span class="tri">&#9656;</span> E-mail <span class="tri">&#9666;</span></h3>{signup('nl-l', 'Join the list')}</div>
 <div class="lb lb-y"><a class="mag-ad" href="maggie.html"><b class="mag">MAGGIE</b><span>Bi-Weekly Bitch rag</span><span class="u">Read Issue 1</span></a><img class="alien" src="img/alien.png" width="18" height="18" alt=""></div>
 <div class="lb lb-ad">{gif(LEFT_GIF, 120)}</div>
+<a class="lc-crest" href="index.html"><img src="img/crest.png" width="130" alt="Meanwhile Getting Meaner"></a>
 </td>'''
 
 def right(cur=""):
@@ -147,7 +148,7 @@ def right(cur=""):
 <div class="rb rb-l"><h3><a href="events.html#past">Where we've been</a></h3><ul>{past}</ul></div>
 <div class="rb-ad">{gif(RIGHT_GIF, 170)}</div>
 <div class="rb rb-o" id="newsletter"><h3>Newsletter</h3><p>Sign up to get news and early access.</p>{signup('nl-r', '', 'submit')}</div>
-<img class="crest" src="img/crest.png" width="182" alt="">
+<div class="rb-mag">{gif(MAG_GIF, 170)}</div>
 </td>'''
 
 def finder():
@@ -188,6 +189,8 @@ SIDE = ['list', 'crest', 'ny', 'phone'] + [k for k in GIFS if k.startswith('m-')
 WIDE = ['signup', 'nyflip']                       # banners: the end of the centre column
 _COMBOS = [c for c in itertools.product(SIDE, SIDE, WIDE) if c[0] != c[1]]
 random.Random(7).shuffle(_COMBOS)
+MAGS = [k for k in GIFS if k.startswith('m-') and GIFS[k][2] * 170 / GIFS[k][1] <= 205]  # no taller than the crest it replaced
+MAG_GIF = MAGS[0]
 _PAGE_N = itertools.count()
 
 def page(slug, title, center, cur=None, ad=True, paced=False):
@@ -195,7 +198,10 @@ def page(slug, title, center, cur=None, ad=True, paced=False):
     if paced:
         center = f'<div class="pace">{center}</div>'
     global LEFT_GIF, RIGHT_GIF
-    LEFT_GIF, RIGHT_GIF, k = _COMBOS[next(_PAGE_N) % len(_COMBOS)]
+    LEFT_GIF, RIGHT_GIF, k = _COMBOS[(_pn := next(_PAGE_N)) % len(_COMBOS)]
+    global MAG_GIF
+    _mags = [m for m in MAGS if m not in (LEFT_GIF, RIGHT_GIF)]
+    MAG_GIF = _mags[_pn % len(_mags)]
     if ad:
         center += f'<div class="c-ad">{gif(k, min(GIFS[k][1], 360))}</div>'
     base = ''  # all pages live at the top level

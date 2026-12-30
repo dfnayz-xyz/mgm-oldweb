@@ -366,3 +366,7 @@ ul{margin:0;padding:0;list-style:none}
 .xg1 td{width:100%}
 .xbig{margin:0 0 14px;line-height:0}
 .xbig img{width:100%;height:auto}
+.rb-mag{margin-top:4px}
+.lc-crest{display:block;padding:8px 10px 6px}
+.lc-crest img{width:130px;height:auto;display:block}
+@media (max-width:760px){.lc-crest{display:none}}
