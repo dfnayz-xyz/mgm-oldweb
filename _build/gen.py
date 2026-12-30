@@ -36,22 +36,27 @@ def phref(p):
     return f'{p["k"]}.html'
 
 IG = 'https://www.instagram.com/meanwhilegettingmeaner/'
-GIFS = {  # file, width, height, link, label
+MAILTO = 'mailto:info@meanwhilegettingmeaner.com'
+GIFS = {  # file, width, height, link, label  (kept small and off to the sides: they're not the focus)
     'list': ('img/gif/join-the-list.gif', 306, 253, '#newsletter', 'Join the list'),
-    'work': ('img/gif/work-with-us-construction.gif', 468, 120, 'mailto:info@meanwhilegettingmeaner.com', 'Work with us: info@meanwhilegettingmeaner.com'),
-    'phone': ('img/gif/work-with-us-payphone.gif', 300, 250, 'mailto:info@meanwhilegettingmeaner.com', 'Work with us: info@meanwhilegettingmeaner.com'),
-    'lead': ('img/gif/new-york-la-leaderboard.gif', 728, 90, IG, 'New York, LA: Meanwhile Getting Meaner on Instagram'),
-    'drive': ('img/gif/new-york-la-drive.gif', 300, 250, 'mailto:info@meanwhilegettingmeaner.com', 'New York: email Meanwhile Getting Meaner'),
-    'daynight': ('img/gif/new-york-day-night.gif', 320, 240, IG, 'New York: Meanwhile Getting Meaner on Instagram'),
-    'crest': ('img/gif/mgm-crest.gif', 300, 300, 'index.html', 'Meanwhile Getting Meaner home'),
+    'signup': ('img/gif/sign-up-banner.gif', 468, 60, '#newsletter', 'Sign up to get news and early access'),
+    'burst': ('img/gif/work-with-us-burst.gif', 300, 225, MAILTO, 'Work with us: info@meanwhilegettingmeaner.com'),
+    'phone': ('img/gif/work-with-us-payphone.gif', 320, 240, MAILTO, 'Why don\'t you work with us? info@meanwhilegettingmeaner.com'),
+    'ny': ('img/gif/new-york.gif', 320, 240, IG, 'New York: Meanwhile Getting Meaner on Instagram'),
+    'nyflip': ('img/gif/new-york-night.gif', 468, 150, MAILTO, 'New York at night: email Meanwhile Getting Meaner'),
+    'ocean': ('img/gif/mgm-ocean-banner.gif', 468, 120, 'index.html', 'Meanwhile Getting Meaner'),
+    'sky': ('img/gif/mgm-skyscraper.gif', 160, 600, 'index.html', 'Meanwhile Getting Meaner'),
+    'crest': ('img/gif/mgm-crest.gif', 320, 240, 'index.html', 'Meanwhile Getting Meaner home'),
 }
 
 def gif(k, w=None, cls='ad'):
     f, gw, gh, href, label = GIFS[k]
     w = w or gw
+    if k == 'sky':
+        w = min(w, 120)  # the tall one stays narrow so it never takes over a column
     h = round(gh * w / gw)
     ext = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
-    extra = ' data-list="1"' if k == 'list' else ''
+    extra = ' data-list="1"' if href == '#newsletter' else ''
     return f'<a class="{cls} ad-{k}" href="{href}"{ext}{extra}><img src="{f}" width="{w}" height="{h}" alt="{E(label)}" loading="lazy"></a>'
 
 def comments(key, title):
@@ -112,10 +117,10 @@ def left(cur):
 <div class="lb lb-g"><h3>Elsewhere</h3><ul>{so}</ul></div>
 <div class="lb lb-k"><h3><span class="tri">&#9656;</span> E-mail <span class="tri">&#9666;</span></h3>{signup('nl-l', 'Join the list')}</div>
 <div class="lb lb-y"><a class="mag-ad" href="maggie.html"><b class="mag">MAGGIE</b><span>Bi-Weekly Bitch rag</span><span class="u">Read Issue 1</span></a><img class="alien" src="img/alien.png" width="18" height="18" alt=""></div>
-<div class="lb lb-ad">{gif('crest', 140)}</div>
+<div class="lb lb-ad">{gif(LEFT_GIF, 120)}</div>
 </td>'''
 
-def right():
+def right(cur=""):
     s = SHOWS[0]
     pr = ''.join(f'<li><a href="{p["href"]}"{EXT}>{E(p["title"])}</a><br><small>{E(p["by"])}, {p["date"]}</small></li>' for p in D['press'])
     past = ''.join(f'<li><a href="{phref(p)}">{E(p["title"])}</a> <small>{p["date"]}</small></li>' for i, p in enumerate(D['past']))
@@ -131,7 +136,7 @@ def right():
 <a href="{rel['href']}"{EXT}><img src="{rel['img']}" width="60" height="60" alt="{E(rel['title'])}" class="fl"></a>
 <p><b><a href="{rel['href']}"{EXT}>{E(rel['title'])}</a></b><br>Noah Grossman Trial<br><small>{E(rel['meta'])}</small></p><br class="cl"></div>
 <div class="rb rb-l"><h3><a href="events.html#past">Where we've been</a></h3><ul>{past}</ul></div>
-<div class="rb-ad">{gif('list', 170)}</div>
+<div class="rb-ad">{gif(RIGHT_GIF, 170)}</div>
 <div class="rb rb-o" id="newsletter"><h3>Newsletter</h3><p>Sign up to get news and early access.</p>{signup('nl-r', '', 'submit')}</div>
 <img class="crest" src="img/crest.png" width="182" alt="">
 </td>'''
@@ -169,13 +174,19 @@ def footer():
 New York · Los Angeles · <a href="mailto:{MAIL}">{MAIL}</a><br>
 Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></div>'''
 
-AD_ROT = ['phone', 'drive', 'daynight', 'work']
+import itertools, random
+SIDE = ['sky', 'list', 'crest', 'ny', 'phone', 'burst']   # tall or boxy: the side columns
+WIDE = ['ocean', 'signup', 'nyflip']                       # banners: the end of the centre column
+_COMBOS = [c for c in itertools.product(SIDE, SIDE, WIDE) if c[0] != c[1]]
+random.Random(7).shuffle(_COMBOS)
+_PAGE_N = itertools.count()
 
 def page(slug, title, center, cur=None, ad=True):
     cur = cur or slug
+    global LEFT_GIF, RIGHT_GIF
+    LEFT_GIF, RIGHT_GIF, k = _COMBOS[next(_PAGE_N) % len(_COMBOS)]
     if ad:
-        k = AD_ROT[sum(map(ord, slug)) % len(AD_ROT)]
-        center += f'<div class="c-ad">{gif(k, min(GIFS[k][1], 418))}</div>'
+        center += f'<div class="c-ad">{gif(k, min(GIFS[k][1], 360))}</div>'
     base = ''  # all pages live at the top level
     tabs = ''.join(f'<a class="{c}{" on" if h == cur else ""}" href="{h}">{l}</a>' for l, h, c in NAV)
     t = 'Meanwhile Getting Meaner' if slug == 'index.html' else f'{E(html.unescape(title))} — Meanwhile Getting Meaner'
@@ -194,14 +205,13 @@ def page(slug, title, center, cur=None, ad=True):
 </div>
 <div class="tabs">{tabs}</div>
 {finder()}
-<div class="lead-ad">{gif('lead')}</div>
 <table class="cols" cellspacing="0" cellpadding="0"><tr>
 {left(cur)}
 <td class="cc">
 <div class="dt"><span class="dt-d">Tuesday, December 29</span><span class="dt-r">Every day: <a href="events.html">shows</a> &gt;&gt; <a href="music.html">music</a> &gt;&gt; <a href="blog.html">blog</a> &gt;&gt;</span></div>
 {center}
 </td>
-{right()}
+{right(cur)}
 </tr></table>
 {keywords()}
 {footer()}
@@ -247,11 +257,10 @@ P['index.html'] = page('index.html', 'Live', f'''
 <td class="gb gb-w">{sec('Music', 'music.html')}<ul class="tl">{mus}</ul><p class="more"><a href="music.html">All releases</a></p></td>
 <td class="gb gb-y">{sec('Maggie', 'maggie.html')}<p class="mag-l"><a href="maggie.html"><b class="mag">MAGGIE</b></a><br>Bi-Weekly Bitch rag</p><p>• <a href="https://meanwhilegettingmeaner.github.io/maggie/index.html"{EXT}>Read Issue 1</a><br>• <a href="https://meanwhilegettingmeaner.github.io/maggie/shop.html"{EXT}>Shop</a></p></td>
 </tr></table>
-<div class="c-ad">{gif('phone')}</div>
 {sec('Past Events', 'events.html#past')}
 <table class="pst" cellspacing="0"><tr>{past}</tr></table>
 <p class="more"><a href="events.html#past">Click here to find out more!</a></p>
-<div class="c-ad">{gif('work', 418)}</div>
+<div class="c-ad">{gif('signup', 360)}</div>
 ''', ad=False)
 
 # ---------- Events ----------
