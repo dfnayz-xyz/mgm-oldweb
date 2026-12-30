@@ -182,7 +182,7 @@ def page(slug, title, center, cur=None, ad=True):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{t}</title>
-<meta name="viewport" content="width=800">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="ow.css">
