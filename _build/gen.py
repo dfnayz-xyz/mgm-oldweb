@@ -45,6 +45,17 @@ GIFS = {  # file, width, height, link, label  (kept small and off to the sides: 
     'ny': ('img/gif/new-york.gif', 320, 240, IG, 'New York: Meanwhile Getting Meaner on Instagram'),
     'nyflip': ('img/gif/new-york-night.gif', 468, 150, MAILTO, 'New York at night: email Meanwhile Getting Meaner'),
     'crest': ('img/gif/mgm-crest.gif', 320, 240, 'index.html', 'Meanwhile Getting Meaner home'),
+    'm-webcam-grin': ('img/gif/maggie-webcam-grin.gif', 260, 172, 'maggie.html', 'Maggie: subscribe'),
+    'm-this-is-your-brain': ('img/gif/maggie-this-is-your-brain.gif', 260, 196, 'maggie.html', 'Maggie: this is your brain'),
+    'm-educational-dvd': ('img/gif/maggie-educational-dvd.gif', 260, 312, 'maggie.html', 'Maggie: how to see it, how to stop it'),
+    'm-projector-shadows': ('img/gif/maggie-projector-shadows.gif', 260, 212, 'maggie.html', 'Maggie: i only read it'),
+    'm-double-exposure': ('img/gif/maggie-double-exposure.gif', 260, 212, 'maggie.html', 'Maggie: she was fine on the 15th'),
+    'm-stress-type': ('img/gif/maggie-stress-type.gif', 260, 196, 'maggie.html', 'Maggie'),
+    'm-pixel-lips': ('img/gif/maggie-pixel-lips.gif', 260, 260, 'maggie.html', 'Maggie'),
+    'm-words-on-skin': ('img/gif/maggie-words-on-skin.gif', 260, 360, 'maggie.html', 'Maggie: weird'),
+    'm-pill': ('img/gif/maggie-pill.gif', 260, 420, 'maggie.html', 'Maggie: one, every two weeks'),
+    'm-before-after': ('img/gif/maggie-before-after.gif', 260, 196, 'maggie.html', 'before Maggie'),
+    'm-faces-of-maggie': ('img/gif/maggie-faces-of-maggie.gif', 260, 172, 'maggie.html', 'Faces of Maggie: 1 issue later'),
 }
 
 def gif(k, w=None, cls='ad'):
@@ -173,7 +184,7 @@ New York · Los Angeles · <a href="mailto:{MAIL}?subject=INQUIRY">{MAIL}</a><br
 Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></div>'''
 
 import itertools, random
-SIDE = ['list', 'crest', 'ny', 'phone']   # tall or boxy: the side columns
+SIDE = ['list', 'crest', 'ny', 'phone'] + [k for k in GIFS if k.startswith('m-')]   # tall or boxy: the side columns
 WIDE = ['signup', 'nyflip']                       # banners: the end of the centre column
 _COMBOS = [c for c in itertools.product(SIDE, SIDE, WIDE) if c[0] != c[1]]
 random.Random(7).shuffle(_COMBOS)
