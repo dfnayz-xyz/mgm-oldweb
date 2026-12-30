@@ -248,7 +248,7 @@ P['index.html'] = page('index.html', 'Live', f'''
 <p><b>{s['date']}</b><br>{s['lines'][2]}<br>{s['place']}</p>
 <p>• <a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a><br>• <a href="{shref(s)}">Lineup and details</a></p>
 </div><br class="cl"></div>
-<p class="intro"><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Follow our arc here, or <a href="mailto:{MAIL}">email us</a> to join the story.</p>
+<p class="intro"><span><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas.</span> <span>Follow our arc here, or <a href="mailto:{MAIL}">email&nbsp;us</a> to&nbsp;join&nbsp;the&nbsp;story.</span></p>
 <table class="grid" cellspacing="0"><tr>
 <td class="gb gb-y">{sec('Live', 'events.html')}<ul class="tl">{nxt}</ul><p class="more"><a href="events.html">Click here for more!</a></p></td>
 <td class="gb gb-w">{sec('Film', 'film.html')}<a href="film.html">{media(f0['media'], f0['kind'], 180, 'box-m', f0['title'])}</a><p><a href="film.html"><b>{E(f0['title'])}</b></a></p><p>• <a href="film.html">{E(f1['title'])}</a><br>• <a href="film.html#lookbook">Open the lookbook</a></p></td>

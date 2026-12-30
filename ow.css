@@ -336,3 +336,5 @@ ul{margin:0;padding:0;list-style:none}
 .pace .sp img,.pace .sp video,.pace img.sp-m,.pace video.sp-m{max-width:100%;height:auto}
 .pace .det p{margin:0 0 9px}
 .det,.det *{font-family:Times,"Times New Roman",serif !important}
+.intro,.pace p{text-wrap:pretty}
+.intro span{display:block;text-wrap:balance}
