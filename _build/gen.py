@@ -67,7 +67,7 @@ def tags(t):
 
 NAV = [  # label, href, style (the live site's own nav colours)
     ('Live', 'index.html', 'n-a'), ('Film', 'film.html', 'n-a'), ('Music', 'music.html', 'n-a'), ('Maggie', 'maggie.html', 'n-a'),
-    ('Info', 'info.html', 'n-b'), ('Contact', 'contact.html', 'n-b'), ('Blog', 'blog.html', 'n-b'),
+    ('Info', 'info.html', 'n-b'), ('Blog', 'blog.html', 'n-b'),
     ('Archive', 'archive.html', 'n-c'), ('Cams', 'cams.html', 'n-c'), ('Press', 'press.html', 'n-c'), ('Events', 'events.html', 'n-c'),
 ]
 SOCIAL = [('Instagram', 'https://www.instagram.com/meanwhilegettingmeaner/'), ('X', 'https://x.com/gettingmeaner'),
@@ -162,7 +162,7 @@ def footer():
     so = ''.join(f'<option value="{h}">{l}</option>' for l, h in SOCIAL)
     return f'''<div class="ft">
 <a class="ft-logo" href="index.html"><img src="img/footlogo.png" width="110" height="80" alt="Meanwhile Getting Meaner"></a>
-<ul class="ft-l"><li><a href="info.html">Info</a></li><li><a href="contact.html">Contact</a></li><li><a href="archive.html">Archive</a></li><li><a href="press.html">Press</a></li><li><a href="blog.html">Blog</a></li><li><a href="events.html">Events</a></li></ul>
+<ul class="ft-l"><li><a href="info.html">Info</a></li><li><a href="archive.html">Archive</a></li><li><a href="press.html">Press</a></li><li><a href="blog.html">Blog</a></li><li><a href="events.html">Events</a></li></ul>
 <div class="ft-r"><p>From shows and film to music and a magazine, we've got it covered:</p>
 <select class="jump" aria-label="Choose a section"><option value="">Choose a section</option>{sel}</select>
 <select class="jump" aria-label="Choose a channel"><option value="">Choose a channel</option>{so}</select></div>
@@ -348,25 +348,20 @@ P['blog.html'] = page('blog.html', 'Blog', f'''
 {''.join(f'<p>{E(t)}</p>' for t in bt[3:])}<p class="pics">{bi}</p></div>
 ''')
 
-# ---------- Info ----------
+# ---------- Info (info and contact in one page) ----------
+so = ''.join(f'<a class="sc" href="{h}"{EXT}>{l}</a> ' for l, h in SOCIAL)
 P['info.html'] = page('info.html', 'Info', f'''
 <h1 class="ph">Info</h1>
 <div class="post"><h2>Meanwhile Getting Meaner</h2>
 <p><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas.</p>
-<p>Follow our arc here, or <a href="mailto:{MAIL}">email us</a> to join the story.</p>
-<p>Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></p></div>
-''')
-
-# ---------- Contact ----------
-so = ''.join(f'<a class="sc" href="{h}"{EXT}>{l}</a> ' for l, h in SOCIAL)
-P['contact.html'] = page('contact.html', 'Contact', f'''
-<h1 class="ph">Contact</h1>
+<p>Follow our arc here, or <a href="mailto:{MAIL}">email us</a> to join the story.</p></div>
 <p class="big-mail"><a href="mailto:{MAIL}">{MAIL}</a></p>
 <table class="tb" cellspacing="2"><tr><th>Name:</th><th>Instagram:</th><th>Website:</th></tr>
 <tr><td>defne ayaz</td><td><a href="https://www.instagram.com/professionalbellydancer/"{EXT}>@professionalbellydancer</a></td><td><a href="https://dfnayz.xyz"{EXT}>website</a></td></tr>
 <tr><td>noah grossman</td><td><a href="https://www.instagram.com/noahgrossmantrial/"{EXT}>@noahgrossmantrial</a></td><td>N/A</td></tr></table>
 <div class="magbox">{signup('nl-c', 'Join the list', 'Sign up')}</div>
 <p class="socials">{so}</p>
+<p class="note">Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></p>
 ''')
 
 # ---------- Cams ----------
@@ -419,7 +414,7 @@ for k, v in P.items():
     open(os.path.join(OUT, k), 'w').write(v)
 REDIR = {'home.html': 'index.html', 'shop.html': 'index.html', 'live.html': 'events.html', 'upcoming-events.html': 'events.html',
          'past-events.html': 'events.html#past', 'gallery.html': 'archive.html', 'work.html': 'music.html', 'info-1.html': 'info.html',
-         'newsletter.html': 'contact.html', 'd-as-in-dog-lookbook.html': 'film.html#lookbook'}
+         'newsletter.html': 'info.html', 'contact.html': 'info.html', 'd-as-in-dog-lookbook.html': 'film.html#lookbook'}
 for k, v in REDIR.items():
     open(os.path.join(OUT, k), 'w').write(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={v}"><a href="{v}">Continue</a>')
 used = set()
