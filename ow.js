@@ -31,3 +31,18 @@ setInterval(function(){if(document.hidden)return;var r=img.getBoundingClientRect
 img.src=img.dataset.src+(img.dataset.src.indexOf("?")<0?"?":"&")+"t="+Date.now()},every)})})();
 // "join the list" gifs: jump to the newsletter box and put the cursor in it
 document.querySelectorAll("a[data-list]").forEach(function(a){a.onclick=function(e){var box=document.getElementById("newsletter");if(!box)return;e.preventDefault();box.scrollIntoView({behavior:"smooth",block:"center"});var i=box.querySelector("input");if(i)setTimeout(function(){i.focus({preventScroll:true})},450);box.classList.add("flash");setTimeout(function(){box.classList.remove("flash")},1600)}});
+// gifs only fill space that's already there: a gif is shown only if it doesn't make the page longer
+(function(){
+  var cols=document.querySelector(".cols");if(!cols)return;
+  var lc=cols.querySelector(".lc"),cc=cols.querySelector(".cc"),rc=cols.querySelector(".rc");
+  var slots=[].slice.call(document.querySelectorAll(".lb-ad,.rb-ad,.c-ad"));
+  function fit(){
+    var phone=matchMedia("(max-width: 760px)").matches;
+    slots.forEach(function(s){s.style.display="none"});
+    if(phone){var c=document.querySelector(".c-ad");if(c)c.style.display="";return} // stacked: keep just the one small banner
+    var base=cols.offsetHeight; // page length with no gifs at all
+    slots.forEach(function(s){s.style.display="";if(cols.offsetHeight>base+1)s.style.display="none"});
+  }
+  fit();addEventListener("load",fit);addEventListener("resize",function(){clearTimeout(fit.t);fit.t=setTimeout(fit,200)});
+  document.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",fit)});
+})();
