@@ -332,14 +332,17 @@ P['maggie.html'] = page('maggie.html', 'Maggie', f'''
 ar = grid([f'<td><a href="{a["src"]}" target="_blank">{media(a["src"], a["kind"], 96)}</a></td>' for a in D['archive']], 4)
 ta = grid(['<td><video class="xm" src="media/thai-angel-video.mp4" width="92" poster="media/posters/thai-angel-video.jpg" controls playsinline preload="none"></video></td>'] + [f'<td><a href="media/thai-angel-{i:02d}.jpg" target="_blank">{media(f"media/thai-angel-{i:02d}.jpg", "img", 96)}</a></td>' for i in range(1, 25)], 4)
 gc = grid([f'<td><a href="{a["src"]}" target="_blank">{media(a["src"], a["kind"], 96)}</a></td>' for a in D['archive'][0:6]], 4)
-ar = grid([f'<td><a href="{a["src"]}" target="_blank">{media(a["src"], a["kind"], 96)}</a></td>' for a in D['archive'][6:]], 4)
+ar = grid([f'<td><a href="{a["src"]}" target="_blank">{media(a["src"], a["kind"], 96)}</a></td>' for a in D['archive'][6:22] + D['archive'][25:]], 4)
+br = grid([f'<td><a href="{a["src"]}" target="_blank">{media(a["src"], a["kind"], 96)}</a></td>' for a in D['archive'][22:25]], 4)
 P['archive.html'] = page('archive.html', 'Archive', f'''
 <h1 class="ph">Archive</h1>
 <p class="note">Click a picture to see it full size.</p>
 {sec('sHE beLIEveD &lt;/3 at Thai Angel', 'show-she-believed.html')}<p class="note">12.12.2026 · Koreatown, LA</p>
 <table class="arc" cellspacing="0">{ta}</table>
-{sec('Generational Cursive at Amma Cafe', 'past-generational-cursive-6-25-2026.html')}<p class="note">6.25.2026 · Bushwick, New York</p>
+{sec('Generational Cursive: Panera Bred at Stories', 'show-panera-bred.html')}<p class="note">8.13.2026 · Echo Park, Los Angeles</p>
 <table class="arc" cellspacing="0">{gc}</table>
+{sec('Bong Rip', 'past-bong-rip-4-25-2026.html')}<p class="note">4.25.2026 · Brooklyn, New York</p>
+<table class="arc" cellspacing="0">{br}</table>
 {sec('Earlier')}<table class="arc" cellspacing="0">{ar}</table>
 ''')
 
@@ -393,15 +396,16 @@ P['cams.html'] = page('cams.html', 'Cams', f'''
 # ---------- extra assets per show (promo clips, flyers, photos) ----------
 EXTRA = {
     'she-believed': ('Photos from Thai Angel', [('media/thai-angel-video.mp4', 'reel')] + [(f'media/thai-angel-{i:02d}.jpg', 'img') for i in range(1, 25)]),
-    'gen-cursive': ('Photos from Amma Cafe', [(a['src'], 'img') for a in D['archive'][0:6]]),
-    'hooked': ('Promo', [('media/hooked-title.mp4', 'loop'), ('media/hooked-aug14.mp4', 'loop'),
-                         ('media/hooked-izecreamkong.mp4', 'loop'), ('media/hooked-print.mp4', 'loop')]),
+    'hooked': ('Promo', [('media/hooked-lineup.mp4', 'loop'), ('media/hooked-title.mp4', 'loop'),
+                         ('media/hooked-izecreamkong.mp4', 'loop')]),
     'panera-bred': ('Flyer and Promo', [('media/panera-bred-flyer.jpg', 'img'), ('media/panera-bred-spiral.jpg', 'img')]),
+    'bong-rip': ('Photos', [(a['src'], 'img') for a in D['archive'][22:25]]),
+    'panera-photos': ('Photos from Stories', [(a['src'], 'img') for a in D['archive'][0:6]]),
     'so-short': ('Promo', [('media/so-short-reel-tiny.mp4', 'reel'), ('media/so-short-reel-popcorn.mp4', 'reel'),
                            ('media/so-short-reel-who.mp4', 'reel')]),
 }
 POST = {'so-short': 'https://www.instagram.com/p/DeaoazMqnw2/'}
-PAST_SHOW = {'Hooked': 'hooked', 'Generational Cursive: Panera Bred': 'panera-bred', 'Generational Cursive': 'gen-cursive'}
+PAST_SHOW = {'Hooked': 'hooked', 'Generational Cursive: Panera Bred': 'panera-bred', 'Bong Rip': 'bong-rip'}
 
 def xcell(src, kind, w=200):
     poster = 'media/posters/' + os.path.basename(src).rsplit('.', 1)[0] + '.jpg'
@@ -444,7 +448,7 @@ for x in SHOWS:
 <tr><td>{x['date']}</td><td>{venue}</td><td>{x['place']}</td><td>{rsvp_cell(x)}</td></tr></table>
 {('<p class="rs">' + r + '</p>') if r else ''}
 {sec('Lineup and Details')}<div class="det det-open">{x['det']}</div>{postlink(x['k'])}
-{extras(x['k'])}
+{extras(x['k'])}{extras('panera-photos') if x['k'] == 'panera-bred' else ''}
 {('<div class="sp">' + extra + '</div>') if extra else ''}
 {more_shows(x['k'])}
 ''', cur='events.html', paced=True)
@@ -457,7 +461,7 @@ for i, p_ in enumerate(D['past']):
 <div class="sp">{media(p_['media'], p_['kind'], 418, 'sp-m', p_['title'])}</div>
 <table class="tb" cellspacing="2"><tr><th>Date:</th><th>Where:</th></tr><tr><td>{p_['date']}</td><td>{E(p_['place'])}</td></tr></table>
 {sec('About the Show')}<div class="det det-open">{p_['det']}</div>
-{extras(PAST_SHOW.get(html.unescape(p_['title']), ''))}
+{extras(PAST_SHOW.get(html.unescape(p_['title']), ''))}{extras('panera-photos') if html.unescape(p_['title']) == 'Generational Cursive: Panera Bred' else ''}
 {more_shows('')}
 ''', cur='events.html', paced=True)
 
