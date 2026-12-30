@@ -354,9 +354,6 @@ P['blog.html'] = page('blog.html', 'Blog', f'''
 so = ''.join(f'<a class="sc" href="{h}"{EXT}>{l}</a> ' for l, h in SOCIAL)
 P['info.html'] = page('info.html', 'Info', f'''
 <h1 class="ph">Info</h1>
-<h2 class="ph2">Meanwhile Getting Meaner</h2>
-<p><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Currently based between NYC and&nbsp;LA.</p>
-<p>Follow our arc here, or <a class="bl" href="mailto:{MAIL}">email us</a> to join the story.</p>
 <h2 class="ph2">Contact</h2>
 <p class="big-mail"><a href="mailto:{MAIL}">{MAIL}</a></p>
 <table class="tb" cellspacing="2"><tr><th>Name:</th><th>Instagram:</th><th>Website:</th></tr>
