@@ -11,6 +11,8 @@ SITE = '/home/claude/site'
 MAIL = 'info@meanwhilegettingmeaner.com'
 
 SHOWS = D['shows']
+for _s in SHOWS:
+    _s['title'] = E(html.unescape(_s['title']))  # titles go into HTML as-is, so escape them once (e.g. sHE beLIEveD </3)
 
 def media(src, kind, w=None, cls='', alt=''):
     wa = f' width="{w}"' if w else ''
@@ -19,7 +21,44 @@ def media(src, kind, w=None, cls='', alt=''):
         # a still of the first frame shows right away on phones, before the video has loaded
         poster = 'media/posters/' + os.path.basename(src.split('?')[0]).rsplit('.', 1)[0] + '.jpg'
         return f'<video{c} src="{src}"{wa} poster="{poster}" autoplay muted loop playsinline preload="metadata"></video>'
-    return f'<img{c} src="{src}"{wa} alt="{E(alt)}" loading="lazy">'
+    return f'<img{c} src="{src}"{wa} alt="{E(html.unescape(alt))}" loading="lazy">'
+
+def slugify(t):
+    return re.sub(r'[^a-z0-9]+', '-', html.unescape(t).lower()).strip('-')
+
+for _p in D['past']:
+    _p['k'] = 'past-' + slugify(_p['title']) + '-' + _p['date'].replace('.', '-')
+
+def shref(x):
+    return f'show-{x["k"]}.html'
+
+def phref(p):
+    return f'{p["k"]}.html'
+
+IG = 'https://www.instagram.com/meanwhilegettingmeaner/'
+GIFS = {  # file, width, height, link, label
+    'list': ('img/gif/join-the-list.gif', 306, 253, '#newsletter', 'Join the list'),
+    'work': ('img/gif/work-with-us-construction.gif', 468, 120, 'mailto:info@meanwhilegettingmeaner.com', 'Work with us: info@meanwhilegettingmeaner.com'),
+    'phone': ('img/gif/work-with-us-payphone.gif', 300, 250, 'mailto:info@meanwhilegettingmeaner.com', 'Work with us: info@meanwhilegettingmeaner.com'),
+    'lead': ('img/gif/new-york-la-leaderboard.gif', 728, 90, IG, 'New York, LA: Meanwhile Getting Meaner on Instagram'),
+    'drive': ('img/gif/new-york-la-drive.gif', 300, 250, 'mailto:info@meanwhilegettingmeaner.com', 'New York: email Meanwhile Getting Meaner'),
+    'daynight': ('img/gif/new-york-day-night.gif', 320, 240, IG, 'New York: Meanwhile Getting Meaner on Instagram'),
+    'crest': ('img/gif/mgm-crest.gif', 300, 300, 'index.html', 'Meanwhile Getting Meaner home'),
+}
+
+def gif(k, w=None, cls='ad'):
+    f, gw, gh, href, label = GIFS[k]
+    w = w or gw
+    h = round(gh * w / gw)
+    ext = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
+    extra = ' data-list="1"' if k == 'list' else ''
+    return f'<a class="{cls} ad-{k}" href="{href}"{ext}{extra}><img src="{f}" width="{w}" height="{h}" alt="{E(label)}" loading="lazy"></a>'
+
+def comments(key, title):
+    return f'''<div class="cm" id="comments" data-key="{key}" data-title="{E(html.unescape(title))}">
+<h2 class="sh">Comments |</h2>
+<div class="cm-box"><p class="cm-wait">Comments open soon.</p></div>
+</div>'''
 
 def tags(t):
     return ''.join(f'<span class="tg tg-{x.lower().replace(" ", "-")}">{E(x)}</span>' for x in t)
@@ -65,25 +104,26 @@ def signup(cls, label, button='GO!', tag=''):
 
 def left(cur):
     ch = ''.join(f'<li><a href="{h}"{" class=on" if h == cur else ""}>{l}</a></li>' for l, h, _ in NAV)
-    up = ''.join(f'<li><a href="events.html#{s["k"]}">{s["title"]}</a></li>' for s in SHOWS[:5])
+    up = ''.join(f'<li><a href="{shref(s)}">{s["title"]}</a></li>' for s in SHOWS[:5])
     so = ''.join(f'<li><a href="{h}"{EXT}>{l}</a></li>' for l, h in SOCIAL)
     return f'''<td class="lc">
 <div class="lb lb-o"><h3>Channels</h3><ul>{ch}</ul></div>
 <div class="lb lb-b"><h3>Shows</h3><ul>{up}</ul><p class="more"><a href="events.html">All shows</a></p></div>
 <div class="lb lb-g"><h3>Elsewhere</h3><ul>{so}</ul></div>
-<div class="lb lb-k"><h3>E-mail</h3>{signup('nl-l', 'Join the list')}</div>
-<div class="lb lb-y"><a class="mag-ad" href="maggie.html"><b class="mag">MAGGIE</b><span>Bi-Weekly Bitch rag</span><span class="u">Read Issue 1</span></a></div>
+<div class="lb lb-k"><h3><span class="tri">&#9656;</span> E-mail <span class="tri">&#9666;</span></h3>{signup('nl-l', 'Join the list')}</div>
+<div class="lb lb-y"><a class="mag-ad" href="maggie.html"><b class="mag">MAGGIE</b><span>Bi-Weekly Bitch rag</span><span class="u">Read Issue 1</span></a><img class="alien" src="img/alien.png" width="18" height="18" alt=""></div>
+<div class="lb lb-ad">{gif('crest', 140)}</div>
 </td>'''
 
 def right():
     s = SHOWS[0]
     pr = ''.join(f'<li><a href="{p["href"]}"{EXT}>{E(p["title"])}</a><br><small>{E(p["by"])}, {p["date"]}</small></li>' for p in D['press'])
-    past = ''.join(f'<li><a href="events.html#past-{i}">{E(p["title"])}</a> <small>{p["date"]}</small></li>' for i, p in enumerate(D['past']))
+    past = ''.join(f'<li><a href="{phref(p)}">{E(p["title"])}</a> <small>{p["date"]}</small></li>' for i, p in enumerate(D['past']))
     rel = D['music'][0]
     return f'''<td class="rc">
-<div class="rb rb-g"><h3><a href="events.html#{s['k']}">Upcoming</a></h3>
-<a href="events.html#{s['k']}">{media(s['big'], s['bigkind'], 170, 'rb-img', s['title'])}</a>
-<p><b><a href="events.html#{s['k']}">{s['title']}</a></b><br>{s['date']}<br>{s['lines'][2]}, {s['place']}</p>
+<div class="rb rb-g"><h3><a href="{shref(s)}">Upcoming</a></h3>
+<a href="{shref(s)}">{media(s['big'], s['bigkind'], 170, 'rb-img', s['title'])}</a>
+<p><b><a href="{shref(s)}">{s['title']}</a></b><br>{s['date']}<br>{s['lines'][2]}, {s['place']}</p>
 <p class="go"><a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a></p></div>
 <div class="rb rb-b"><h3><a href="cams.html">Live Cams</a></h3>{cam(CAMS[0], 170)}{cam(CAMS[6], 170)}<p class="go"><a href="cams.html">All cameras</a></p></div>
 <div class="rb rb-p"><h3><a href="press.html">Press</a></h3><ul>{pr}</ul></div>
@@ -91,11 +131,13 @@ def right():
 <a href="{rel['href']}"{EXT}><img src="{rel['img']}" width="60" height="60" alt="{E(rel['title'])}" class="fl"></a>
 <p><b><a href="{rel['href']}"{EXT}>{E(rel['title'])}</a></b><br>Noah Grossman Trial<br><small>{E(rel['meta'])}</small></p><br class="cl"></div>
 <div class="rb rb-l"><h3><a href="events.html#past">Where we've been</a></h3><ul>{past}</ul></div>
-<div class="rb rb-o"><h3>Newsletter</h3><p>Sign up to get news and early access.</p>{signup('nl-r', '', 'submit')}</div>
+<div class="rb-ad">{gif('list', 170)}</div>
+<div class="rb rb-o" id="newsletter"><h3>Newsletter</h3><p>Sign up to get news and early access.</p>{signup('nl-r', '', 'submit')}</div>
+<img class="crest" src="img/crest.png" width="182" alt="">
 </td>'''
 
 def finder():
-    opts = ''.join(f'<option value="events.html#{s["k"]}">{E(s["title"])}</option>' for s in SHOWS)
+    opts = ''.join(f'<option value="{shref(s)}">{E(s["title"])}</option>' for s in SHOWS)
     cities = ''.join(f'<option value="events.html#city-{c.lower().replace(" ", "-")}">{c}</option>' for c in ['New York', 'Los Angeles', 'California'])
     return f'''<form class="fd">
 <b class="fd-t">Show source</b>
@@ -105,8 +147,8 @@ def finder():
 </form>'''
 
 def keywords():
-    sh = ' '.join(f'<a href="events.html#{s["k"]}">{s["title"]}</a>' for s in SHOWS)
-    pa = ' '.join(f'<a href="events.html#past-{i}">{E(p["title"])}</a>' for i, p in enumerate(D['past']))
+    sh = ' '.join(f'<a href="{shref(s)}">{s["title"]}</a>' for s in SHOWS)
+    pa = ' '.join(f'<a href="{phref(p)}">{E(p["title"])}</a>' for i, p in enumerate(D['past']))
     mu = ' '.join(f'<a href="{m["href"]}"{EXT}>{E(m["title"])}</a>' for m in D['music'][:10])
     fi = ' '.join(f'<a href="film.html">{E(f["title"])}</a>' for f in D['film'])
     return (f'<div class="kw"><b>Live - NEW!</b> {sh} <b>Past</b> {pa} <b>Music</b> {mu} and more... '
@@ -117,7 +159,7 @@ def footer():
     sel = ''.join(f'<option value="{h}">{l}</option>' for l, h, _ in NAV)
     so = ''.join(f'<option value="{h}">{l}</option>' for l, h in SOCIAL)
     return f'''<div class="ft">
-<a class="ft-box" href="press.html">MGM<br>in the<br>news</a>
+<a class="ft-logo" href="index.html"><img src="img/footlogo.png" width="110" height="80" alt="Meanwhile Getting Meaner"></a>
 <ul class="ft-l"><li><a href="info.html">Info</a></li><li><a href="contact.html">Contact</a></li><li><a href="archive.html">Archive</a></li><li><a href="press.html">Press</a></li><li><a href="blog.html">Blog</a></li><li><a href="events.html">Events</a></li></ul>
 <div class="ft-r"><p>From shows and film to music and a magazine, we've got it covered:</p>
 <select class="jump" aria-label="Choose a section"><option value="">Choose a section</option>{sel}</select>
@@ -127,10 +169,16 @@ def footer():
 New York · Los Angeles · <a href="mailto:{MAIL}">{MAIL}</a><br>
 Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></div>'''
 
-def page(slug, title, center, cur=None):
+AD_ROT = ['phone', 'drive', 'daynight', 'work']
+
+def page(slug, title, center, cur=None, ad=True):
     cur = cur or slug
+    if ad:
+        k = AD_ROT[sum(map(ord, slug)) % len(AD_ROT)]
+        center += f'<div class="c-ad">{gif(k, min(GIFS[k][1], 418))}</div>'
+    base = ''  # all pages live at the top level
     tabs = ''.join(f'<a class="{c}{" on" if h == cur else ""}" href="{h}">{l}</a>' for l, h, c in NAV)
-    t = 'Meanwhile Getting Meaner' if slug == 'index.html' else f'{title} — Meanwhile Getting Meaner'
+    t = 'Meanwhile Getting Meaner' if slug == 'index.html' else f'{E(html.unescape(title))} — Meanwhile Getting Meaner'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{t}</title>
@@ -141,11 +189,12 @@ def page(slug, title, center, cur=None):
 </head><body>
 <div id="wrap">
 <div class="hd">
-<a class="logo" href="index.html"><span>Meanwhile</span> Getting Meaner</a>
+<a class="logo" href="index.html"><img src="img/logo.png" width="345" height="98" alt="Meanwhile Getting Meaner"></a>
 <div class="hd-r"><span class="hd-big">powerful ideas</span><span class="hd-sm">media, events and conversations<br>New York · Los Angeles</span></div>
 </div>
 <div class="tabs">{tabs}</div>
 {finder()}
+<div class="lead-ad">{gif('lead')}</div>
 <table class="cols" cellspacing="0" cellpadding="0"><tr>
 {left(cur)}
 <td class="cc">
@@ -177,18 +226,18 @@ P = {}
 
 # ---------- Home ----------
 s = SHOWS[0]
-nxt = ''.join(f'<li><a href="events.html#{x["k"]}">{media(x["media"], x["kind"], 56, "tn", x["title"])}</a><a href="events.html#{x["k"]}"><b>{x["title"]}</b></a><br><small>{x["date"]} · {x["place"]}</small><br class="cl"></li>' for x in SHOWS[1:5])
+nxt = ''.join(f'<li><a href="{shref(x)}">{media(x["media"], x["kind"], 56, "tn", x["title"])}</a><a href="{shref(x)}"><b>{x["title"]}</b></a><br><small>{x["date"]} · {x["place"]}</small><br class="cl"></li>' for x in SHOWS[1:5])
 f0, f1 = D['film'][0], D['film'][1]
 mus = ''.join(f'<li><a href="{m["href"]}"{EXT}><img src="{m["img"]}" width="44" height="44" alt="" class="tn"></a><a href="{m["href"]}"{EXT}><b>{E(m["title"])}</b></a><br><small>{E(m["meta"])}</small><br class="cl"></li>' for m in D['music'][:3])
-past = ''.join(f'<td><a href="events.html#past-{i}">{media(p["media"], p["kind"], 126, "pt", p["title"])}</a><br><a href="events.html#past-{i}"><b>{E(p["title"])}</b></a><br><small>{p["date"]}<br>{E(p["place"])}</small></td>' for i, p in enumerate(D['past'][:3]))
+past = ''.join(f'<td><a href="{phref(p)}">{media(p["media"], p["kind"], 126, "pt", p["title"])}</a><br><a href="{phref(p)}"><b>{E(p["title"])}</b></a><br><small>{p["date"]}<br>{E(p["place"])}</small></td>' for i, p in enumerate(D['past'][:3]))
 P['index.html'] = page('index.html', 'Live', f'''
-<p class="itn">In the news | <a href="events.html#{s['k']}">Safe Sleazy Party, January 9 at Alphaville</a></p>
+<p class="itn">In the news | <a href="{shref(s)}">Safe Sleazy Party, January 9 at Alphaville</a></p>
 <div class="lead">
-<a href="events.html#{s['k']}">{media(s['media'], s['kind'], 200, 'lead-m', s['title'])}</a>
-<div class="lead-t"><h1><a href="events.html#{s['k']}">{s['title']}</a></h1>
+<a href="{shref(s)}">{media(s['media'], s['kind'], 200, 'lead-m', s['title'])}</a>
+<div class="lead-t"><h1><a href="{shref(s)}">{s['title']}</a></h1>
 <p>{tags(s['pills'])}</p>
 <p><b>{s['date']}</b><br>{s['lines'][2]}<br>{s['place']}</p>
-<p>• <a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a><br>• <a href="events.html#{s['k']}">Lineup and details</a></p>
+<p>• <a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a><br>• <a href="{shref(s)}">Lineup and details</a></p>
 </div><br class="cl"></div>
 <p class="intro"><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Follow our arc here, or <a href="mailto:{MAIL}">email us</a> to join the story.</p>
 <table class="grid" cellspacing="0"><tr>
@@ -198,10 +247,12 @@ P['index.html'] = page('index.html', 'Live', f'''
 <td class="gb gb-w">{sec('Music', 'music.html')}<ul class="tl">{mus}</ul><p class="more"><a href="music.html">All releases</a></p></td>
 <td class="gb gb-y">{sec('Maggie', 'maggie.html')}<p class="mag-l"><a href="maggie.html"><b class="mag">MAGGIE</b></a><br>Bi-Weekly Bitch rag</p><p>• <a href="https://meanwhilegettingmeaner.github.io/maggie/index.html"{EXT}>Read Issue 1</a><br>• <a href="https://meanwhilegettingmeaner.github.io/maggie/shop.html"{EXT}>Shop</a></p></td>
 </tr></table>
+<div class="c-ad">{gif('phone')}</div>
 {sec('Past Events', 'events.html#past')}
 <table class="pst" cellspacing="0"><tr>{past}</tr></table>
 <p class="more"><a href="events.html#past">Click here to find out more!</a></p>
-''')
+<div class="c-ad">{gif('work', 418)}</div>
+''', ad=False)
 
 # ---------- Events ----------
 def city(place):
@@ -211,19 +262,19 @@ def show_row(x):
     r = f'<a class="btn" href="{x["rsvp"][1]}"{EXT}>{x["rsvp"][0]}</a>' if x['rsvp'] else ''
     venue = x['lines'][2] if len(x['lines']) > 2 else ''
     return f'''<div class="ev" id="{x['k']}" data-city="{city(x['place'])}">
-<a href="{x['big']}" target="_blank">{media(x['media'], x['kind'], 150, 'ev-m', x['title'])}</a>
-<div class="ev-t"><h3>{x['title']}</h3><p>{tags(x['pills'])}</p>
+<a href="{shref(x)}">{media(x['media'], x['kind'], 150, 'ev-m', x['title'])}</a>
+<div class="ev-t"><h3><a href="{shref(x)}">{x['title']}</a></h3><p>{tags(x['pills'])}</p>
 <p><b>{x['date']}</b> · {venue} · {x['place']}</p>{r}
-<details><summary>Lineup and details</summary><div class="det">{x['det']}</div></details></div><br class="cl"></div>'''
+<p class="more">• <a href="{shref(x)}">Lineup, details and comments</a></p></div><br class="cl"></div>'''
 
-pst = ''.join(f'''<div class="ev" id="past-{i}" data-city="{city(p['place'])}"><span>{media(p['media'], p['kind'], 150, 'ev-m', p['title'])}</span>
-<div class="ev-t"><h3>{E(p['title'])}</h3><p><b>{p['date']}</b> · {E(p['place'])}</p>
-<details><summary>Read more</summary><div class="det">{p['det']}</div></details></div><br class="cl"></div>''' for i, p in enumerate(D['past']))
+pst = ''.join(f'''<div class="ev" id="past-{i}" data-city="{city(p['place'])}"><a href="{phref(p)}">{media(p['media'], p['kind'], 150, 'ev-m', p['title'])}</a>
+<div class="ev-t"><h3><a href="{phref(p)}">{E(p['title'])}</a></h3><p><b>{p['date']}</b> · {E(p['place'])}</p>
+<p class="more">• <a href="{phref(p)}">Read more and comment</a></p></div><br class="cl"></div>''' for i, p in enumerate(D['past']))
 ig = grid([f'<td><a href="{g["href"]}"{EXT}>{media(g["media"], g["kind"], 96, "ig")}</a></td>' for g in D['ig']], 4)
 strip = ''.join(f'<td>{media(v, "video", 98)}</td>' for v in D['strip'])
 def rsvp_cell(x):
     return f'<a href="{x["rsvp"][1]}"{EXT}>{x["rsvp"][0]}</a>' if x['rsvp'] else 'N/A'
-rows = ''.join(f'<tr><td>{x["date"]}</td><td><a href="#{x["k"]}">{x["title"]}</a></td><td>{x["lines"][2] if len(x["lines"]) > 2 else ""}<br>{x["place"]}</td><td>{rsvp_cell(x)}</td></tr>' for x in SHOWS)
+rows = ''.join(f'<tr><td>{x["date"]}</td><td><a href="{shref(x)}">{x["title"]}</a></td><td>{x["lines"][2] if len(x["lines"]) > 2 else ""}<br>{x["place"]}</td><td>{rsvp_cell(x)}</td></tr>' for x in SHOWS)
 P['events.html'] = page('events.html', 'Live', f'''
 <table class="strip" cellspacing="0"><tr>{strip}</tr></table>
 <h1 class="ph">Live</h1>
@@ -290,6 +341,7 @@ P['blog.html'] = page('blog.html', 'Blog', f'''
 <h1 class="ph">Blog</h1>
 <div class="post"><h2>{E(bt[0])}</h2><p class="by"><b>{E(bt[1])}</b> · {E(bt[2])}</p>
 {''.join(f'<p>{E(t)}</p>' for t in bt[3:])}<p class="pics">{bi}</p></div>
+{comments('blog-an-inhaler-next-to-chinese-cigarettes', bt[0])}
 ''')
 
 # ---------- Info ----------
@@ -323,6 +375,41 @@ P['cams.html'] = page('cams.html', 'Cams', f'''
 {sec('Los Angeles')}{camgrid('la')}
 <p class="note">Cameras: <a href="https://webcams.nyctmc.org"{EXT}>NYC DOT</a> and <a href="https://cwwp2.dot.ca.gov"{EXT}>Caltrans</a>. Pictures come straight from their public feeds; nothing is recorded here.</p>
 ''')
+
+# ---------- one page per show ----------
+def more_shows(cur_k):
+    li = ''.join(f'<li><a href="{shref(x)}">{media(x["media"], x["kind"], 56, "tn", x["title"])}</a><a href="{shref(x)}"><b>{x["title"]}</b></a><br><small>{x["date"]} · {x["place"]}</small><br class="cl"></li>' for x in SHOWS if x['k'] != cur_k)
+    return f'{sec("More Shows", "events.html")}<ul class="tl more-shows">{li}</ul>'
+
+for x in SHOWS:
+    venue = x['lines'][2] if len(x['lines']) > 2 else ''
+    r = f'<a class="btn" href="{x["rsvp"][1]}"{EXT}>{x["rsvp"][0]}</a>' if x['rsvp'] else ''
+    extra = '' if x['big'] == x['media'] else f'<a href="{x["big"]}" target="_blank">{media(x["big"], x["bigkind"], 418, "sp-big", x["title"])}</a>'
+    P[shref(x)] = page(shref(x), x['title'], f'''
+<p class="crumb"><a href="events.html">Live</a> &gt; {x['title']}</p>
+<h1 class="ph">{x['title']}</h1>
+<p>{tags(x['pills'])}</p>
+<div class="sp">{media(x['media'], x['kind'], 418, 'sp-m', x['title'])}</div>
+<table class="tb" cellspacing="2"><tr><th>Date:</th><th>Venue:</th><th>Where:</th><th>RSVP:</th></tr>
+<tr><td>{x['date']}</td><td>{venue}</td><td>{x['place']}</td><td>{rsvp_cell(x)}</td></tr></table>
+{('<p class="rs">' + r + '</p>') if r else ''}
+{sec('Lineup and Details')}<div class="det det-open">{x['det']}</div>
+{('<div class="sp">' + extra + '</div>') if extra else ''}
+{comments(x['k'], x['title'])}
+{more_shows(x['k'])}
+''', cur='events.html')
+
+for i, p_ in enumerate(D['past']):
+    P[phref(p_)] = page(phref(p_), html.unescape(p_['title']), f'''
+<p class="crumb"><a href="events.html#past">Past Events</a> &gt; {E(p_['title'])}</p>
+<h1 class="ph">{E(p_['title'])}</h1>
+<p>{tags(['Past', 'Show'])}</p>
+<div class="sp">{media(p_['media'], p_['kind'], 418, 'sp-m', p_['title'])}</div>
+<table class="tb" cellspacing="2"><tr><th>Date:</th><th>Where:</th></tr><tr><td>{p_['date']}</td><td>{E(p_['place'])}</td></tr></table>
+{sec('About the Show')}<div class="det det-open">{p_['det']}</div>
+{comments(p_['k'], html.unescape(p_['title']))}
+{more_shows('')}
+''', cur='events.html')
 
 # ---------- write ----------
 os.makedirs(OUT, exist_ok=True)

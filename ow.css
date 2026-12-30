@@ -193,3 +193,51 @@ ul{margin:0;padding:0;list-style:none}
 .camt{width:100%;border-collapse:separate;border-spacing:4px}
 .camt td{width:50%;vertical-align:top;background:#eee;padding:0}
 .camt .cam{margin:5px}
+
+/* ---- from the Illustrator pass (index.ai, Dec 30) ---- */
+.logo{background:none;padding:0;margin:0 0 0 2px;line-height:0}
+.logo img{display:block;width:345px;height:auto}
+.hd{padding-left:0}
+.hd-big{color:#ffff00;text-shadow:2px 2px 2px rgba(70,40,0,.8),0 0 1px #6b5a00}
+.tabs{background:linear-gradient(180deg,#9a9a9a 0%,#000 100%);padding:4px 4px 4px}
+.tabs .n-b{background:linear-gradient(180deg,#ffff00 35%,#19ff3a 100%)}
+.tabs .n-c{background:linear-gradient(180deg,#ffffff 0%,#9e9e9e 100%)}
+.tabs a.on{background:#fff}
+.tabs a:hover{background:#ff66ff}
+.lb-o h3{background:linear-gradient(180deg,#ff6600,#ff66ff)}
+.lb-b h3{background:linear-gradient(180deg,#f0ecff,#3300ff)}
+.lb-g h3{background:linear-gradient(180deg,#00ff00,#00cfac)}
+.tri{font-size:12px;vertical-align:2px}
+.lb-y{position:relative;background:linear-gradient(180deg,#ffff00,#cc99ff);padding-bottom:14px}
+.alien{position:absolute;right:4px;bottom:3px;width:18px;height:auto}
+.dt{background:linear-gradient(180deg,#ff66ff,#ff6600)}
+.rb-g h3{background:linear-gradient(180deg,#ffff00,#16ff3a)}
+.crest{display:block;width:182px;height:auto;margin:4px 0 0}
+.ft{background:linear-gradient(90deg,#fefc54 0%,#4a4a4a 40%)}
+.ft-logo{display:block;line-height:0}
+.ft-logo img{width:110px;height:auto}
+
+/* gif slots */
+.ad{display:inline-block;line-height:0}
+.ad img{display:block;max-width:100%;height:auto}
+.lead-ad{background:#fff;text-align:center;padding:6px 0 4px;line-height:0}
+.lead-ad .ad{display:inline-block}
+.c-ad{text-align:center;margin:14px 0 4px}
+.rb-ad{margin:0 0 8px;line-height:0}
+.rb-ad img{width:182px}
+.lb-ad{text-align:center;padding:8px 5px;line-height:0}
+
+/* show pages */
+.crumb{font-size:13px;margin:0 0 4px}
+.sp{margin:0 0 8px;line-height:0}
+.sp-m,.sp-big{width:418px;height:auto;max-height:560px;object-fit:contain;background:#000}
+.sp-big{background:none}
+.det-open{font-size:14px;padding:0 0 4px}
+.rs{margin:4px 0 8px}
+.more-shows li{margin-top:7px}
+
+/* comments */
+.cm{margin:16px 0 6px}
+.cm-box{background:#f4f0ff;border:1px solid #cccc00;padding:8px 10px;font-size:14px}
+.cm-wait{margin:0;color:#4a4a4a}
+.rb.flash{outline:3px solid #ff66ff}

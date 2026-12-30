@@ -29,3 +29,5 @@ cams.forEach(function(img){var every=(+img.dataset.every||5)*1000;img.onload=fun
 img.onerror=function(){var t=img.closest(".cam").querySelector(".cam-t");if(t)t.textContent="camera offline"};
 setInterval(function(){if(document.hidden)return;var r=img.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
 img.src=img.dataset.src+(img.dataset.src.indexOf("?")<0?"?":"&")+"t="+Date.now()},every)})})();
+// "join the list" gifs: jump to the newsletter box and put the cursor in it
+document.querySelectorAll("a[data-list]").forEach(function(a){a.onclick=function(e){var box=document.getElementById("newsletter");if(!box)return;e.preventDefault();box.scrollIntoView({behavior:"smooth",block:"center"});var i=box.querySelector("input");if(i)setTimeout(function(){i.focus({preventScroll:true})},450);box.classList.add("flash");setTimeout(function(){box.classList.remove("flash")},1600)}});
