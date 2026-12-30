@@ -155,7 +155,7 @@ def keywords():
     fi = ' '.join(f'<a href="film.html">{E(f["title"])}</a>' for f in D['film'])
     return (f'<div class="kw"><b>Live - NEW!</b> {sh} <b>Past</b> {pa} <b>Music</b> {mu} and more... '
             f'<b>Film</b> {fi} <a href="film.html#lookbook">Lookbook</a> <b>Maggie - NEW!</b> <a href="maggie.html">Issue 1</a> '
-            f'<b>Press</b> <a href="press.html">Mia Culpa</a> <a href="press.html">Art &amp; Ponder</a> <b>Blog</b> <a href="blog.html">An Inhaler Next To Chinese Cigarettes</a></div>')
+            f'<b>Press</b> <a href="press.html">Mia Culpa</a> <a href="press.html">Art &amp; Ponder</a> <b>Blog</b> <a href="blog.html#louisiana">Drive Through Daiquiris</a> <a href="blog.html">An Inhaler Next To Chinese Cigarettes</a></div>')
 
 def footer():
     sel = ''.join(f'<option value="{h}">{l}</option>' for l, h, _ in NAV)
@@ -344,9 +344,13 @@ P['press.html'] = page('press.html', 'Press', f'<h1 class="ph">Press</h1>{sec("M
 # ---------- Blog ----------
 bt = D['blog_text']
 bi = ''.join(f'<a href="{s}" target="_blank"><img src="{s}" width="200" alt="" loading="lazy"></a> ' for s in D['blog_imgs'])
+lp = D['blog_louisiana']  # newest post first
+lpost = f'''<div class="post" id="louisiana"><h2>{E(lp['title'])}</h2><p class="by"><b>{E(lp['date'])}</b> · {E(lp['place'])}</p>
+{''.join(f'<p>{E(t)}</p>' for t in lp['text'])}<div class="sp"><video class="sp-m" src="{lp['video']}" width="418" poster="{lp['poster']}" controls playsinline preload="none" aria-label="Louisiana, January 2026"></video></div></div>
+'''
 P['blog.html'] = page('blog.html', 'Blog', f'''
 <h1 class="ph">Blog</h1>
-<div class="post"><h2>{E(bt[0])}</h2><p class="by"><b>{E(bt[1])}</b> · {E(bt[2])}</p>
+{lpost}<div class="post"><h2>{E(bt[0])}</h2><p class="by"><b>{E(bt[1])}</b> · {E(bt[2])}</p>
 {''.join(f'<p>{E(t)}</p>' for t in bt[3:])}<p class="pics">{bi}</p></div>
 ''', paced=True)
 
@@ -424,7 +428,10 @@ for v in P.values():
     used |= set(re.findall(r'(?:src|href)="(media/[^"?#]+)', v))
 os.makedirs(os.path.join(OUT, 'media'), exist_ok=True)
 for f in used:
-    shutil.copy2(os.path.join(SITE, f), os.path.join(OUT, f))
+    src = os.path.join(SITE, f)
+    if not os.path.exists(src):  # media that lives only in this repo
+        src = os.path.join(HERE, '..', f)
+    shutil.copy2(src, os.path.join(OUT, f))
 shutil.copy2(os.path.join(SITE, 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
 print(len(P), 'pages,', len(used), 'media files')

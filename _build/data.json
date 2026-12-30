@@ -628,5 +628,17 @@
  "blog_imgs": [
   "media/L3178069251919050988861161083835.jpg",
   "media/K3178067932810829021964834575291.jpg"
- ]
+ ],
+ "blog_louisiana": {
+  "title": "Drive Through Daiquiris",
+  "date": "December 30th, 2026",
+  "place": "New Orleans and Alexandria, LA",
+  "text": [
+   "This was the beginning of the year, before we started talking about creating this brand and working together. It was around Noah’s birthday. We were near Alexandria, Louisiana, and around the same time we were in New Orleans.",
+   "I was so obsessed with the southern ornamentation on everything. I loved how warm people were, the drive through daiquiri stations, the French Quarter. The Mardi Gras parades were just beginning. I remember feeling really big, very attached to what was going on. Seeing the effort and time people put into the celebrations was amazing.",
+   "We weren’t thinking of doing events together then, but something about it inspired me. Of course it’s a generational tradition, but it’s also the spirit people bring to it. It’s been almost a year, and I’ve learned so much since about doing shows and making graphics for entertainment. I look back at this and I’m really grateful I experienced New Orleans."
+  ],
+  "video": "media/louisiana-2026.mp4",
+  "poster": "media/posters/louisiana-2026.jpg"
+ }
 }
