@@ -397,8 +397,8 @@ EXTRA = {
     'hooked': ('Promo', [('media/hooked-title.mp4', 'loop'), ('media/hooked-aug14.mp4', 'loop'),
                          ('media/hooked-izecreamkong.mp4', 'loop'), ('media/hooked-print.mp4', 'loop')]),
     'panera-bred': ('Flyer and Promo', [('media/panera-bred-flyer.jpg', 'img'), ('media/panera-bred-spiral.jpg', 'img')]),
-    'so-short': ('Promo and Posters', [('media/so-short-reel-tiny.mp4', 'reel'), ('media/so-short-reel-popcorn.mp4', 'reel'),
-                                       ('media/so-short-reel-who.mp4', 'reel'), ('media/so-short-posters.jpg', 'img')]),
+    'so-short': ('Promo', [('media/so-short-reel-tiny.mp4', 'reel'), ('media/so-short-reel-popcorn.mp4', 'reel'),
+                           ('media/so-short-reel-who.mp4', 'reel')]),
 }
 POST = {'so-short': 'https://www.instagram.com/p/DeaoazMqnw2/'}
 PAST_SHOW = {'Hooked': 'hooked', 'Generational Cursive: Panera Bred': 'panera-bred', 'Generational Cursive': 'gen-cursive'}
@@ -415,8 +415,13 @@ def extras(k):
     if k not in EXTRA:
         return ''
     title, items = EXTRA[k]
-    cells = [f'<td>{xcell(s_, kd)}</td>' for s_, kd in items]
-    return f'{sec(title)}<table class="xg" cellspacing="0">' + grid(cells, 2) + '</table>'
+    n = XCOLS.get(k, 2)
+    cells = [f'<td>{xcell(s_, kd, 418 // n)}</td>' for s_, kd in items]
+    big = f'{sec("Flyer")}<p class="xbig"><a href="{FLYER[k]}" target="_blank"><img class="xm" src="{FLYER[k]}" width="418" alt="" loading="lazy"></a></p>' if k in FLYER else ''
+    return big + f'{sec(title)}<table class="xg xg{n}" cellspacing="0">' + grid(cells, n) + '</table>'
+
+XCOLS = {'so-short': 1}
+FLYER = {'so-short': 'media/so-short-flyer.jpg'}
 
 def postlink(k):
     return f'<p class="go"><a href="{POST[k]}"{EXT}>See the post on Instagram &gt;&gt;</a></p>' if k in POST else ''

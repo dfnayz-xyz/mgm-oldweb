@@ -363,3 +363,6 @@ ul{margin:0;padding:0;list-style:none}
 .xg td{width:50%;background:#eee;padding:3px;vertical-align:top;text-align:center}
 .xm{width:100%;height:auto;border:1px solid #9b9b9b;box-sizing:border-box}
 .arc video.xm{width:92px;height:92px;object-fit:cover}
+.xg1 td{width:100%}
+.xbig{margin:0 0 14px;line-height:0}
+.xbig img{width:100%;height:auto}
