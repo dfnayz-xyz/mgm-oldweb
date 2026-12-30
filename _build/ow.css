@@ -241,3 +241,9 @@ ul{margin:0;padding:0;list-style:none}
 .cm-box{background:#f4f0ff;border:1px solid #cccc00;padding:8px 10px;font-size:14px}
 .cm-wait{margin:0;color:#4a4a4a}
 .rb.flash{outline:3px solid #ff66ff}
+
+/* Dec 30, second pass: the home grid cells fade pale yellow to pale lavender; more gradient headers on the right */
+.gb,.gb-y,.gb-w{background:linear-gradient(180deg,#ffffe0 0%,#f3f0fe 60%)}
+.rb-b h3{background:linear-gradient(180deg,#f0ecff,#3300ff)}
+.rb-p h3{background:linear-gradient(180deg,#ff6600,#ff66ff);color:#fff}
+.rb-y h3{background:linear-gradient(180deg,#ffff00,#cc99ff)}
