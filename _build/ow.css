@@ -312,3 +312,6 @@ ul{margin:0;padding:0;list-style:none}
   .ft-r select{font-size:15px;margin:4px 6px 0 0}
   .fine{font-size:13px}
 }
+
+/* "powerful ideas" as in index.ai: thin yellow italic, a soft light glow around it, a narrow dark edge low-right */
+.hd-big{font-weight:normal;color:#ffff1a;text-shadow:1px 1px 0 #6e6200,1.6px 1.6px 1.2px rgba(30,15,0,.55),0 0 5px rgba(255,255,255,.6),0 0 11px rgba(255,255,255,.28)}
