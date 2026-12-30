@@ -36,11 +36,12 @@ def phref(p):
     return f'{p["k"]}.html'
 
 IG = 'https://www.instagram.com/meanwhilegettingmeaner/'
-MAILTO = 'mailto:info@meanwhilegettingmeaner.com'
+MAILTO = 'mailto:info@meanwhilegettingmeaner.com?subject=INQUIRY'
+MAILTO_WORK = 'mailto:info@meanwhilegettingmeaner.com?subject=WORK'
 GIFS = {  # file, width, height, link, label  (kept small and off to the sides: they're not the focus)
     'list': ('img/gif/join-the-list.gif', 306, 253, '#newsletter', 'Join the list'),
     'signup': ('img/gif/sign-up-banner.gif', 468, 60, '#newsletter', 'Sign up to get news and early access'),
-    'phone': ('img/gif/work-with-us-payphone.gif', 320, 240, MAILTO, 'Why don\'t you work with us? info@meanwhilegettingmeaner.com'),
+    'phone': ('img/gif/work-with-us-payphone.gif', 320, 240, MAILTO_WORK, 'Why don\'t you work with us? info@meanwhilegettingmeaner.com'),
     'ny': ('img/gif/new-york.gif', 320, 240, IG, 'New York: Meanwhile Getting Meaner on Instagram'),
     'nyflip': ('img/gif/new-york-night.gif', 468, 150, MAILTO, 'New York at night: email Meanwhile Getting Meaner'),
     'crest': ('img/gif/mgm-crest.gif', 320, 240, 'index.html', 'Meanwhile Getting Meaner home'),
@@ -168,7 +169,7 @@ def footer():
 <select class="jump" aria-label="Choose a channel"><option value="">Choose a channel</option>{so}</select></div>
 </div>
 <div class="fine">© 2026 Meanwhile Getting Meaner · <a href="https://www.instagram.com/meanwhilegettingmeaner/"{EXT}>Instagram</a> · <a href="https://x.com/gettingmeaner"{EXT}>X</a><br>
-New York · Los Angeles · <a href="mailto:{MAIL}">{MAIL}</a><br>
+New York · Los Angeles · <a href="mailto:{MAIL}?subject=INQUIRY">{MAIL}</a><br>
 Website Design by <a href="https://dfnayz.xyz"{EXT}>Defne Ayaz</a></div>'''
 
 import itertools, random
@@ -248,7 +249,7 @@ P['index.html'] = page('index.html', 'Live', f'''
 <p><b>{s['date']}</b><br>{s['lines'][2]}<br>{s['place']}</p>
 <p>• <a href="{s['rsvp'][1]}"{EXT}>{s['rsvp'][0]}</a><br>• <a href="{shref(s)}">Lineup and details</a></p>
 </div><br class="cl"></div>
-<p class="intro"><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Currently based between NYC and&nbsp;LA. Follow our arc here, or <a href="mailto:{MAIL}">email&nbsp;us</a> to&nbsp;join&nbsp;the&nbsp;story.</p>
+<p class="intro"><b>Meanwhile Getting Meaner</b> creates media, events, and conversations reflecting powerful ideas. Currently based between NYC and&nbsp;LA. Follow our arc here, or <a href="mailto:{MAIL}?subject=INQUIRY">email&nbsp;us</a> to&nbsp;join&nbsp;the&nbsp;story.</p>
 <table class="grid" cellspacing="0"><tr>
 <td class="gb gb-y">{sec('Live', 'events.html')}<ul class="tl">{nxt}</ul><p class="more"><a href="events.html">Click here for more!</a></p></td>
 <td class="gb gb-w">{sec('Film', 'film.html')}<a href="film.html">{media(f0['media'], f0['kind'], 180, 'box-m', f0['title'])}</a><p><a href="film.html"><b>{E(f0['title'])}</b></a></p><p>• <a href="film.html">{E(f1['title'])}</a><br>• <a href="film.html#lookbook">Open the lookbook</a></p></td>
@@ -366,7 +367,7 @@ so = ''.join(f'<a class="sc" href="{h}"{EXT}>{l}</a> ' for l, h in SOCIAL)
 P['info.html'] = page('info.html', 'Info', f'''
 <h1 class="ph">Info</h1>
 <h2 class="ph2">Contact</h2>
-<p class="big-mail"><a href="mailto:{MAIL}">{MAIL}</a></p>
+<p class="big-mail"><a href="mailto:{MAIL}?subject=INQUIRY">{MAIL}</a></p>
 <table class="tb" cellspacing="2"><tr><th>Name:</th><th>Instagram:</th><th>Website:</th></tr>
 <tr><td>defne ayaz</td><td><a href="https://www.instagram.com/professionalbellydancer/"{EXT}>@professionalbellydancer</a></td><td><a href="https://dfnayz.xyz"{EXT}>website</a></td></tr>
 <tr><td>noah grossman</td><td><a href="https://www.instagram.com/noahgrossmantrial/"{EXT}>@noahgrossmantrial</a></td><td>N/A</td></tr></table>
